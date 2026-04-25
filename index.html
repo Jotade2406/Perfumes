@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es" data-mode="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="La Bóveda Concept Store — Perfumería de Lujo & Moda Editorial">
+  <meta name="theme-color" content="#030303">
+
+  <title>La Bóveda — Concept Store</title>
+
+  <!-- Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ════════════════════════════════════════════════════════════════════════
+       SITE HEADER
+       ════════════════════════════════════════════════════════════════════════ -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+
+      <!-- Logo -->
+      <div class="logo-wrap">
+        <a href="#" class="logo" aria-label="La Bóveda Concept Store — Inicio">
+          <span class="logo-main" id="logo-main">La Bóveda</span>
+          <span class="logo-sub" id="mode-label-header">Concept Store</span>
+        </a>
+      </div>
+
+      <!-- Mode Toggle -->
+      <nav class="mode-toggle" role="tablist" aria-label="Selector de tienda">
+        <button
+          class="mode-btn active"
+          data-mode="perfumeria"
+          role="tab"
+          aria-selected="true"
+          aria-controls="products-grid"
+        >
+          ✦ La Bóveda
+        </button>
+        <button
+          class="mode-btn"
+          data-mode="moda"
+          role="tab"
+          aria-selected="false"
+          aria-controls="products-grid"
+        >
+          El Armario
+        </button>
+      </nav>
+
+      <!-- Actions -->
+      <div class="header-actions">
+        <span class="wishlist-count-badge" aria-label="Favoritos">
+          ❤️
+          <span class="count" id="wishlist-count">0</span>
+        </span>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════════════════════════════════════════════
+       MAIN CONTENT
+       ════════════════════════════════════════════════════════════════════════ -->
+  <main id="main-content" role="main">
+
+    <!-- ── Toolbar ──────────────────────────────────────────────────────── -->
+    <section class="toolbar" aria-label="Filtros y búsqueda">
+
+      <!-- Search -->
+      <div class="search-wrap" role="search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Buscar fragancia, nota olfativa…"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Buscar productos"
+        >
+      </div>
+
+      <!-- Category Filters -->
+      <div class="filter-group" role="group" aria-label="Filtrar por categoría">
+        <button class="filter-pill active" data-cat="todos"  aria-pressed="true">Todos</button>
+        <button class="filter-pill"        data-cat="hombre" aria-pressed="false">Hombre</button>
+        <button class="filter-pill"        data-cat="mujer"  aria-pressed="false">Mujer</button>
+        <button class="filter-pill"        data-cat="unisex" aria-pressed="false">Unisex</button>
+      </div>
+
+    </section>
+
+    <!-- ── Results Meta ─────────────────────────────────────────────────── -->
+    <div class="results-meta" aria-live="polite" aria-atomic="true">
+      <span class="results-count" id="results-count">— resultados</span>
+      <span class="results-mode-label" aria-hidden="true" id="results-mode-label"></span>
+    </div>
+
+    <!-- ── Products Grid ─────────────────────────────────────────────────── -->
+    <section
+      id="products-grid"
+      class="products-grid"
+      role="list"
+      aria-label="Catálogo de productos"
+    >
+      <!-- Populated by app.js render() -->
+    </section>
+
+  </main>
+
+  <!-- ════════════════════════════════════════════════════════════════════════
+       PRODUCT MODAL (hidden by default)
+       ════════════════════════════════════════════════════════════════════════ -->
+  <div
+    id="modal-overlay"
+    class="modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Detalle del producto"
+    aria-hidden="true"
+  >
+    <div id="modal-container" class="modal-container">
+      <!-- Populated by app.js openModal() -->
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════════════════
+       TOAST CONTAINER
+       ════════════════════════════════════════════════════════════════════════ -->
+  <div
+    id="toast-container"
+    class="toast-container"
+    role="status"
+    aria-live="polite"
+    aria-atomic="false"
+  ></div>
+
+  <!-- ════════════════════════════════════════════════════════════════════════
+       FOOTER
+       ════════════════════════════════════════════════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <p class="footer-logo">La Bóveda</p>
+    <p class="footer-copy">© 2025 Concept Store · Diseño de Autor · Santa Cruz, Bolivia</p>
+  </footer>
+
+  <!-- Scripts (data first, then app) -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
